@@ -1,7 +1,7 @@
 # Slow Ops Looper
 
 A stereo looper with three loop banks, for use as an insert effect on the Akai MPC standalone
-(MPC OS 3.10.1+; tested on an MPC XL, built for the Live III and other 64-bit MPCs).
+(MPC OS 3.10.1+; tested on an MPC XL and an MPC Live III, built for the other 64-bit and 32-bit MPCs too).
 Each bank captures 1, 2, 4 or 8 bars from the track. You overdub on top, and the older layers fade while the
 rest of the project keeps playing. Each bank has its own volume, solo, mute and a progress dial.
 This repository holds the working prototype.
@@ -14,7 +14,7 @@ This repository holds the working prototype.
 | `plugin/` | MPC Plugin Builder SDK project: `plugin.json`, `ui.json`, `skins/`, and `src/SlowOpsLooper.cpp` (the thin adapter). |
 | `tests/core_tests.cpp` | Engine unit tests with a synthetic transport. |
 | `tests/scenario_host.cpp` | Loads the real plugin binary through the VST2 ABI, scripts tempo, bars, transport and button presses, and renders `ichigo-sim.wav`. |
-| `scripts/` | `build.sh`, `test.sh`, `regen_skins.sh` |
+| `scripts/` | `build.sh`, `test.sh`, `regen_skins.sh`, `release.sh` |
 | `assets/fonts/` | Titillium Web (SIL OFL 1.1, see `OFL.txt`), used by `scripts/make_buttons.py` to draw the button text into the skin images. |
 | `docs/CONTROLS.md` | Control, automation and trigger matrix, plus the Live III test checklist. |
 | `third_party/mpc-plugin-builder-sdk` | Official SDK as a git submodule, pinned to `febd2ca5bd9eb16c4a412837196e145566bc981b` (2026-11-07, "Add plugin format to plugin.json"). |
@@ -33,6 +33,10 @@ The output folder is `plugin/build/Slow Ops - VST - Looper/`. Copy the whole fol
 You edit the UI in `plugin/ui.json`, then run `./scripts/regen_skins.sh`, which regenerates `plugin/skins/`.
 That script keeps the triggers off the Q-Links, adds the beat boxes, and drops in the labelled image buttons from
 `plugin/assets/buttons/`. To change those images, edit and run `scripts/make_buttons.py` (it needs Pillow).
+
+`./scripts/release.sh` packages the built folder for the [open-mpc catalog](https://open-mpc.github.io/): one zip
+per CPU family for the Plugin Manager, plus a one-folder zip to copy in by hand. It needs a checkout of
+`open-mpc/mpc-vst-plugins` next to this repository. The tests run on hardware are recorded in `tested.json`.
 
 ## How it behaves
 
